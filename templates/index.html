@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Add Todo Form -->
+<section class="add-form">
+  <h2>Add New Todo</h2>
+  <form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Todo title..." required />
+    <textarea name="desc" placeholder="Description (optional)..."></textarea>
+    <button type="submit">+ Add Todo</button>
+  </form>
+</section>
+
+<!-- Filter Buttons -->
+<section class="filters">
+  <a href="/?status=all"       class="{% if filter_status == 'all' %}active{% endif %}">All</a>
+  <a href="/?status=pending"   class="{% if filter_status == 'pending' %}active{% endif %}">Pending</a>
+  <a href="/?status=completed" class="{% if filter_status == 'completed' %}active{% endif %}">Completed</a>
+</section>
+
+<!-- Todo List -->
+<section class="todo-list">
+  {% if todos %}
+    {% for todo in todos %}
+    <div class="todo-card {{ todo['status'] }}">
+
+      <div class="todo-info">
+        <h3>{{ todo['title'] }}</h3>
+        {% if todo['desc'] %}
+          <p>{{ todo['desc'] }}</p>
+        {% endif %}
+        <small>{{ todo['created'] }} &bull; {{ todo['status'] }}</small>
+      </div>
+
+      <div class="todo-actions">
+        <a href="/toggle/{{ todo['id'] }}" class="btn toggle">
+          {% if todo['status'] == 'pending' %}✔ Done{% else %}↩ Undo{% endif %}
+        </a>
+        <a href="/edit/{{ todo['id'] }}"   class="btn edit">✏ Edit</a>
+        <a href="/delete/{{ todo['id'] }}" class="btn delete"
+           onclick="return confirm('Delete this todo?')">🗑 Delete</a>
+      </div>
+
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">No todos found. Add one above! 🎉</div>
+  {% endif %}
+</section>
+
+{% endblock %}

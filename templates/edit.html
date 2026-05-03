@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="add-form">
+  <h2>Edit Todo</h2>
+  <form action="/update/{{ todo['id'] }}" method="POST">
+
+    <input  type="text" name="title"
+            value="{{ todo['title'] }}" required />
+
+    <textarea name="desc">{{ todo['desc'] or '' }}</textarea>
+
+    <div style="display:flex; gap:10px;">
+      <button type="submit">💾 Save Changes</button>
+      <a href="/" class="btn">✖ Cancel</a>
+    </div>
+
+  </form>
+</section>
+
+{% endblock %}
